@@ -83,9 +83,9 @@
   --type-headline-display-ls: 0px;
 
   --type-headline-lg-size: 43px;
-  --type-headline-lg-lh: 72px;
+  --type-headline-lg-lh: 1.15;
   --type-headline-lg-weight: 300;
-  --type-headline-lg-ls: 0px;
+  --type-headline-lg-ls: -0.01em;
 
   --type-headline-md-size: 31px;
   --type-headline-md-lh: 38px;
@@ -286,6 +286,21 @@ body {
 
 .skip-link:focus {
   top: var(--space-md);
+}
+
+/* Precision Scroll Progress Hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-primary);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 1002;
+  pointer-events: none;
+  will-change: transform;
 }
 
 /* Custom scrollbar with 0px radius */
@@ -1255,8 +1270,8 @@ ul, ol {
   font-weight: var(--font-weight-light);
   line-height: var(--type-body-sm-lh);
   color: var(--color-muted);
-  margin-bottom: var(--space-lg);
-  min-height: 44px;
+  margin-bottom: var(--space-md);
+  flex-grow: 1;
 }
 
 /* --------------------------------------------------------------------------
@@ -1415,6 +1430,7 @@ ul, ol {
 .model-card__spec-val {
   font-size: var(--type-body-sm-size);
   font-weight: var(--type-label-md-weight);
+  font-variant-numeric: tabular-nums;
   color: var(--color-on-surface);
 }
 
@@ -1450,6 +1466,7 @@ ul, ol {
   display: block;
   font-size: 14px;
   font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
   color: var(--color-ink);
 }
 
@@ -1472,10 +1489,6 @@ ul, ol {
   overflow: hidden;
   display: flex;
   align-items: flex-end;
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity var(--duration-slow) var(--ease),
-              transform var(--duration-slow) var(--ease);
 }
 
 .model-banner--visible {
@@ -1551,6 +1564,7 @@ ul, ol {
   font-size: var(--type-headline-sm-size);
   line-height: var(--type-headline-sm-lh);
   font-weight: var(--type-headline-sm-weight);
+  font-variant-numeric: tabular-nums;
   color: var(--color-inverse-on-surface);
 }
 
@@ -1577,6 +1591,7 @@ ul, ol {
 .spec-cell__value {
   font-size: var(--type-headline-sm-size);
   font-weight: var(--type-headline-sm-weight);
+  font-variant-numeric: tabular-nums;
   line-height: var(--type-headline-sm-lh);
   color: var(--color-inverse-on-surface);
 }
@@ -1635,6 +1650,7 @@ ul, ol {
   font-size: var(--type-headline-sm-size);
   line-height: var(--type-headline-sm-lh);
   font-weight: var(--type-headline-sm-weight);
+  font-variant-numeric: tabular-nums;
   color: var(--color-on-surface);
   margin-bottom: var(--space-xs);
 }
@@ -1654,14 +1670,10 @@ ul, ol {
 .feature-photo-card {
   display: flex;
   align-items: center;
-  gap: var(--space-xxl);
+  gap: var(--space-lg);
   padding: var(--space-section) 0;
-  margin-bottom: var(--space-section);
-  border-top: 1px solid var(--color-hairline);
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity var(--duration-slow) var(--ease),
-              transform var(--duration-slow) var(--ease);
+  margin-bottom: 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .accessories--visible {
@@ -1738,12 +1750,12 @@ ul, ol {
    12. Legal Notice Section (Light 300 signature)
    -------------------------------------------------------------------------- */
 .legal-notice {
-  margin-bottom: var(--space-xxl);
+  padding: var(--space-md) 0 var(--space-lg) 0;
+  border-top: 1px solid var(--color-border);
   font-size: var(--type-body-sm-size);
   line-height: var(--type-body-sm-lh);
   font-weight: var(--font-weight-light);
   color: var(--color-muted);
-  padding: 0;
 }
 
 .legal-notice__title {
@@ -2405,5 +2417,8 @@ ul, ol {
   .accessories {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .scroll-progress {
+    display: none !important;
   }
 }
